@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday🎉</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+    
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --gold: #ffd700;
+      --bg-dark: #0f0f23;
+      --bg-light: #1a1a3a;
+      --text-light: #ffffff;
+      --text-muted: #a0a0c0;
+      --glow: rgba(102, 126, 234, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+      color: var(--text-light);
+      overflow: hidden;
+      height: 100vh;
+      cursor: crosshair;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .card-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .birthday-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 25px;
+      padding: 50px;
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 
+        0 25px 50px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      transform: perspective(1000px) rotateX(5deg);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .birthday-card:hover {
+      transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+      box-shadow: 
+        0 35px 70px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(45deg, var(--primary), var(--accent), var(--gold));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease-in-out infinite;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px var(--glow);
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 30px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .message {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .chips-mention {
+      color: var(--gold);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .controls {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-light);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .matrix-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .matrix-active .matrix-rain {
+      opacity: 0.6;
+    }
+
+    .rainbow-mode {
+      animation: rainbow-bg 2s linear infinite;
+    }
+
+    @keyframes rainbow-bg {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .dance-mode .birthday-card {
+      animation: dance 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes dance {
+      0% { transform: perspective(1000px) rotateX(5deg) rotateZ(-2deg); }
+      100% { transform: perspective(1000px) rotateX(5deg) rotateZ(2deg); }
+    }
+
+    @keyframes ripple-expand {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Footer -->
+  <div style="
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Poppins', sans-serif;
+    z-index: 999;
+    pointer-events: none;
+  ">
+    Von Elias zu deinem 18. – Made by GPT-5 & Claude Sonnet 4
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+  <div class="stars"></div>
+  <canvas class="matrix-rain" id="matrixCanvas"></canvas>
+
+  <div class="controls">
+    <button class="btn btn-primary" onclick="toggleMatrix()">🔴 Matrix</button>
+    <button class="btn btn-secondary" onclick="toggleRainbow()">🌈 Party</button>
+  </div>
+
+  <div class="card-container">
+    <div class="birthday-card">
+      <h1 class="title">Happy 18th Simon!</h1>
+      <p class="subtitle">Willkommen im Erwachsenenleben! 🎉</p>
+      <p class="message">
+        Heute ist dein großer Tag! Du bist jetzt offiziell erwachsen - Zeit für neue Abenteuer, 
+        verrückte Entscheidungen und natürlich... <span class="chips-mention">Zweifel Chips</span>! 
+      </p>
+    </div>
+  </div>
+
+ 
+
+  <script>
+    function createStars() {
+      const starsContainer = document.querySelector('.stars');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    function initMatrix() {
+      const canvas = document.getElementById('matrixCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+      const matrixArray = matrix.split("");
+      const fontSize = 10;
+      const columns = canvas.width / fontSize;
+      const drops = [];
+
+      for (let x = 0; x < columns; x++) {
+        drops[x] = 1;
+      }
+
+      function drawMatrix() {
+        ctx.fillStyle = 'rgba(15, 15, 35, 0.04)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0F0';
+        ctx.font = fontSize + 'px arial';
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+
+      window.matrixInterval = setInterval(drawMatrix, 35);
+    }
+
+    let matrixActive = false;
+    function toggleMatrix() {
+      matrixActive = !matrixActive;
+      document.body.classList.toggle('matrix-active', matrixActive);
+      if (!matrixActive && window.matrixInterval) {
+        clearInterval(window.matrixInterval);
+      } else if (matrixActive) {
+        initMatrix();
+      }
+    }
+
+    let rainbowMode = false;
+    function toggleRainbow() {
+      rainbowMode = !rainbowMode;
+      document.body.classList.toggle('rainbow-mode', rainbowMode);
+    }
+
+    let simonSequence = [];
+    let codeSequence = [];
+    const targetSimon = ['s', 'i', 'm', 'o', 'n'];
+    const targetCode = ['c', 'o', 'd', 'e'];
+
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+
+      if (targetSimon.includes(key)) {
+        simonSequence.push(key);
+        if (simonSequence.length > targetSimon.length) {
+          simonSequence = simonSequence.slice(-targetSimon.length);
+        }
+        if (JSON.stringify(simonSequence) === JSON.stringify(targetSimon)) {
+          document.body.classList.add('dance-mode');
+          setTimeout(() => document.body.classList.remove('dance-mode'), 3000);
+          document.querySelector('.message').innerHTML = `
+            🎉 <span style="color: var(--gold); font-weight: 800; font-size: 1.3em;">SIMON EASTER EGG AKTIVIERT!</span> 🎉<br><br>
+            Du hast das geheime Passwort gefunden! Als Belohnung bekommst du: Endlose Zweifel Chips, 
+            lebenslange Freundschaft und die Gewissheit, dass du einfach der Beste bist! 
+            <span class="chips-mention">Keep being awesome, Simon!</span> 🌟
+          `;
+          simonSequence = [];
+        }
+      }
+
+      if (targetCode.includes(key)) {
+        codeSequence.push(key);
+        if (codeSequence.length > targetCode.length) {
+          codeSequence = codeSequence.slice(-targetCode.length);
+        }
+        if (JSON.stringify(codeSequence) === JSON.stringify(targetCode)) {
+          document.querySelector('.message').innerHTML = `
+            💻 <span style="color: #00ff00; font-weight: 800; font-family: monospace;">SYSTEM HACKED</span> 💻<br><br>
+            <code style="background: rgba(0,0,0,0.8); padding: 10px; border-radius: 5px; display: block; font-family: 'Courier New', monospace; color: #00ff00;">
+            > ssh simon@birthday-server<br>
+            > sudo celebrate --age=18 --gift=chips<br>
+            > echo "Happy Birthday, Master Hacker!" 🎂<br>
+            > rm -rf doubts/ && mkdir confidence/
+            </code><br>
+            <span class="chips-mention">Access granted to birthday privileges! 🔓</span>
+          `;
+          codeSequence = [];
+        }
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const effects = [toggleMatrix, toggleRainbow];
+        effects[Math.floor(Math.random() * effects.length)]();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const ripple = document.createElement('div');
+      ripple.style.position = 'fixed';
+      ripple.style.left = e.clientX - 25 + 'px';
+      ripple.style.top = e.clientY - 25 + 'px';
+      ripple.style.width = '50px';
+      ripple.style.height = '50px';
+      ripple.style.borderRadius = '50%';
+      ripple.style.background = 'radial-gradient(circle, rgba(255,204,0,0.6) 0%, transparent 70%)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.animation = 'ripple-expand 0.6s ease-out forwards';
+      ripple.style.zIndex = '1000';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    createStars();
+    initMatrix();
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('matrixCanvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
